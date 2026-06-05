@@ -1,0 +1,272 @@
+
+<h2 class="sr-only">Макет системи Google Sheets для будівельної компанії — всі вкладки з тестовими даними</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:0;padding:0 2px}
+.tab{padding:6px 14px;font-size:12px;border-radius:6px 6px 0 0;border:0.5px solid var(--color-border-tertiary);border-bottom:none;cursor:pointer;color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-secondary)}
+.sheet{display:none;border:0.5px solid var(--color-border-secondary);border-radius:0 8px 8px 8px;background:var(--color-background-primary);overflow:hidden}
+.sheet.active{display:block}
+.sheet-inner{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{background:var(--color-background-secondary);color:var(--color-text-secondary);font-weight:500;font-size:11px;padding:7px 10px;border:0.5px solid var(--color-border-tertiary);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td{padding:7px 10px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+tr:nth-child(even) td{background:var(--color-background-secondary)}
+.row-num{color:var(--color-text-tertiary);font-size:11px;text-align:center;width:28px;background:var(--color-background-secondary)}
+.badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:500}
+.b-green{background:#EAF3DE;color:#27500A}
+.b-red{background:#FCEBEB;color:#791F1F}
+.b-amber{background:#FAEEDA;color:#633806}
+.b-blue{background:#E6F1FB;color:#0C447C}
+.b-teal{background:#E1F5EE;color:#085041}
+.b-gray{background:#F1EFE8;color:#444441}
+.b-q{background:#FAEEDA;color:#633806}
+.formula{color:#185FA5;font-size:11px;font-style:italic}
+.alert-cell{background:#FCEBEB;color:#791F1F;font-weight:500}
+.alert-amber-cell{background:#FAEEDA;color:#633806;font-weight:500}
+.ok-cell{background:#EAF3DE;color:#27500A}
+.dash-block{padding:1.25rem 1.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.dash-title{font-size:11px;color:var(--color-text-tertiary);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mcard{background:var(--color-background-secondary);border-radius:8px;padding:10px 12px}
+.mcard-l{font-size:11px;color:var(--color-text-secondary);margin-bottom:3px}
+.mcard-v{font-size:18px;font-weight:500;color:var(--color-text-primary)}
+.mcard-v.pos{color:#0F6E56}
+.mcard-v.neg{color:#A32D2D}
+.free-block{background:#EAF3DE;border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.free-label{font-size:12px;color:#3B6D11}
+.free-val{font-size:22px;font-weight:500;color:#085041}
+.month-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.month-row:last-child{border-bottom:none}
+</style>
+
+<div class="wrap">
+<div class="tabs">
+  <div class="tab active" onclick="sw(0)">📊 Дашборд</div>
+  <div class="tab" onclick="sw(1)">🏗 Будови</div>
+  <div class="tab" onclick="sw(2)">💸 Транзакції</div>
+  <div class="tab" onclick="sw(3)">🏦 Імпорт банку</div>
+  <div class="tab" onclick="sw(4)">💵 Каса</div>
+  <div class="tab" onclick="sw(5)">👷 Працівники</div>
+  <div class="tab" onclick="sw(6)">🔒 Застави</div>
+  <div class="tab" onclick="sw(7)">📅 Терміни</div>
+  <div class="tab" onclick="sw(8)">📋 Довідники</div>
+</div>
+
+<div class="sheet active" id="sh0">
+  <div class="dash-block">
+    <div class="dash-title">Загальні показники компанії — всі часи</div>
+    <div class="dash-grid">
+      <div class="mcard"><div class="mcard-l">Загальний оборот</div><div class="mcard-v">312 400 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Накопичений прибуток</div><div class="mcard-v pos">87 150 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Капітал компанії</div><div class="mcard-v">104 800 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Активних об'єктів</div><div class="mcard-v">3</div></div>
+    </div>
+  </div>
+  <div class="dash-block">
+    <div class="dash-title">Швидкий баланс — зараз</div>
+    <div class="dash-grid" style="margin-bottom:10px">
+      <div class="mcard"><div class="mcard-l">Банк (PKO BP)</div><div class="mcard-v pos">68 400 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Готівка (каса)</div><div class="mcard-v pos">4 200 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Дебіторка клієнтів</div><div class="mcard-v pos">18 000 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Видані позики</div><div class="mcard-v pos">3 500 zł</div></div>
+    </div>
+    <div class="dash-grid" style="margin-bottom:10px">
+      <div class="mcard"><div class="mcard-l">ПДВ до сплати</div><div class="mcard-v neg">−7 200 zł</div></div>
+      <div class="mcard"><div class="mcard-l">ZUS (поточний)</div><div class="mcard-v neg">−1 418 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Застави до повернення</div><div class="mcard-v neg">−9 000 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Лізинг авто</div><div class="mcard-v neg">−1 850 zł</div></div>
+    </div>
+    <div class="free-block">
+      <div class="free-label">Вільні кошти — можна витрачати без ризику</div>
+      <div class="free-val">57 132 zł</div>
+    </div>
+  </div>
+  <div class="dash-block">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div class="dash-title" style="margin-bottom:0">Вибраний місяць:</div>
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:6px;padding:4px 12px">Травень 2025 ▾</span>
+    </div>
+    <div class="dash-grid" style="margin-bottom:12px">
+      <div class="mcard"><div class="mcard-l">Оборот (травень)</div><div class="mcard-v">32 500 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Витрати (травень)</div><div class="mcard-v neg">−24 810 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Прибуток (травень)</div><div class="mcard-v pos">7 690 zł</div></div>
+      <div class="mcard"><div class="mcard-l">Маржа</div><div class="mcard-v">23,7%</div></div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase">Розбивка витрат за категоріями</div>
+    <div class="month-row"><span style="flex:1;color:var(--color-text-secondary)">Матеріали</span><span style="font-weight:500">11 400 zł</span><span style="font-size:11px;color:var(--color-text-tertiary);margin-left:8px">46%</span></div>
+    <div class="month-row"><span style="flex:1;color:var(--color-text-secondary)">Зарплати</span><span style="font-weight:500">7 200 zł</span><span style="font-size:11px;color:var(--color-text-tertiary);margin-left:8px">29%</span></div>
+    <div class="month-row"><span style="flex:1;color:var(--color-text-secondary)">ZUS + податки</span><span style="font-weight:500">2 618 zł</span><span style="font-size:11px;color:var(--color-text-tertiary);margin-left:8px">11%</span></div>
+    <div class="month-row"><span style="flex:1;color:var(--color-text-secondary)">Паливо</span><span style="font-weight:500">1 840 zł</span><span style="font-size:11px;color:var(--color-text-tertiary);margin-left:8px">7%</span></div>
+    <div class="month-row"><span style="flex:1;color:var(--color-text-secondary)">Бухгалтер + інше</span><span style="font-weight:500">1 752 zł</span><span style="font-size:11px;color:var(--color-text-tertiary);margin-left:8px">7%</span></div>
+  </div>
+</div>
+
+<div class="sheet" id="sh1">
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:160px"><col style="width:110px"><col style="width:90px"><col style="width:95px"><col style="width:95px"><col style="width:80px"><col style="width:75px"><col style="width:90px"><col style="width:100px"></colgroup>
+<tr><th class="row-num">#</th><th>Назва об'єкту</th><th>Клієнт</th><th>Дата початку</th><th>Сума договору</th><th>Оплачено</th><th>Витрати</th><th>Прибуток</th><th>Маржа</th><th>Статус</th></tr>
+<tr><td class="row-num">1</td><td>Kowalski — вул. Wiślana 12</td><td>Jan Kowalski</td><td>03.03.2025</td><td>38 000 zł</td><td>38 000 zł</td><td class="formula">=SUMIFS(...)</td><td class="formula">=F2−G2</td><td class="formula">=H2/F2</td><td><span class="badge b-teal">Завершено</span></td></tr>
+<tr><td class="row-num">2</td><td>Nowak — Aleja Róż 5</td><td>Piotr Nowak</td><td>14.04.2025</td><td>24 500 zł</td><td>12 250 zł</td><td class="formula">=SUMIFS(...)</td><td class="formula">=F3−G3</td><td class="formula">=H3/F3</td><td><span class="badge b-blue">В роботі</span></td></tr>
+<tr><td class="row-num">3</td><td>Wiśniewski — Słoneczna 8</td><td>A. Wiśniewski</td><td>02.05.2025</td><td>19 000 zł</td><td>0 zł</td><td class="formula">=SUMIFS(...)</td><td class="formula">=F4−G4</td><td class="formula">=H4/F4</td><td><span class="badge b-amber">Очікує оплати</span></td></tr>
+<tr><td class="row-num">4</td><td>Zając — Parkowa 3</td><td>M. Zając</td><td>20.05.2025</td><td>31 000 zł</td><td>15 500 zł</td><td class="formula">=SUMIFS(...)</td><td class="formula">=F5−G5</td><td class="formula">=H5/F5</td><td><span class="badge b-blue">В роботі</span></td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh2">
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:85px"><col style="width:70px"><col style="width:80px"><col style="width:130px"><col style="width:140px"><col style="width:85px"><col style="width:75px"><col style="width:90px"></colgroup>
+<tr><th class="row-num">#</th><th>Дата</th><th>Джерело</th><th>Тип</th><th>Категорія</th><th>Об'єкт</th><th>Сума</th><th>Статус</th><th>Коментар</th></tr>
+<tr><td class="row-num">1</td><td>02.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-green">Дохід</span></td><td>Оплата від клієнта</td><td>Kowalski — Wiślana</td><td style="color:#0F6E56;font-weight:500">+38 000 zł</td><td><span class="badge b-green">OK</span></td><td>Фінальна оплата</td></tr>
+<tr><td class="row-num">2</td><td>05.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-red">Витрата</span></td><td>Матеріали</td><td>Nowak — Aleja Róż</td><td style="color:#A32D2D;font-weight:500">−4 320 zł</td><td><span class="badge b-green">OK</span></td><td>Styropian 20cm</td></tr>
+<tr><td class="row-num">3</td><td>10.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-red">Витрата</span></td><td>ZUS</td><td>—</td><td style="color:#A32D2D;font-weight:500">−1 418 zł</td><td><span class="badge b-green">OK</span></td><td>ZUS травень</td></tr>
+<tr><td class="row-num">4</td><td>12.05.2025</td><td><span class="badge b-gray">Каса</span></td><td><span class="badge b-red">Витрата</span></td><td>Паливо</td><td>Nowak — Aleja Róż</td><td style="color:#A32D2D;font-weight:500">−380 zł</td><td><span class="badge b-green">OK</span></td><td>Orlen — заправка</td></tr>
+<tr><td class="row-num">5</td><td>15.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-red">Витрата</span></td><td>Зарплата</td><td>—</td><td style="color:#A32D2D;font-weight:500">−7 200 zł</td><td><span class="badge b-green">OK</span></td><td>Виплата 3 особам</td></tr>
+<tr><td class="row-num">6</td><td>20.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-teal">Повернення</span></td><td>Повернення ПДВ</td><td>—</td><td style="color:#0F6E56;font-weight:500">+3 200 zł</td><td><span class="badge b-green">OK</span></td><td>Urząd Skarbowy</td></tr>
+<tr><td class="row-num">7</td><td>22.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-red">Витрата</span></td><td>Матеріали</td><td>Zając — Parkowa</td><td style="color:#A32D2D;font-weight:500">−6 800 zł</td><td><span class="badge b-q">❓ Категорія?</span></td><td>Hurtownia ABC</td></tr>
+<tr><td class="row-num">8</td><td>28.05.2025</td><td><span class="badge b-blue">Банк</span></td><td><span class="badge b-red">Витрата</span></td><td>Бухгалтер</td><td>—</td><td style="color:#A32D2D;font-weight:500">−900 zł</td><td><span class="badge b-green">OK</span></td><td>Послуги травень</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh3">
+<div style="padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);display:flex;align-items:center;gap:10px">
+  <i class="ti ti-upload" style="font-size:16px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+  <span style="font-size:13px;color:var(--color-text-secondary)">Завантажте CSV з банку в папку Google Drive → скрипт автоматично обробить файл і перенесе дані у вкладку «Транзакції»</span>
+</div>
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:90px"><col style="width:200px"><col style="width:90px"><col style="width:120px"><col style="width:90px"></colgroup>
+<tr><th class="row-num">#</th><th>Дата</th><th>Опис (з банку)</th><th>Сума</th><th>Розпізнана категорія</th><th>Статус</th></tr>
+<tr><td class="row-num">1</td><td>02.05.2025</td><td>PRZELEW PRZYCH. KOWALSKI JAN</td><td style="color:#0F6E56;font-weight:500">+38 000,00</td><td><span class="badge b-green">Оплата клієнта</span></td><td><span class="badge b-green">Перенесено</span></td></tr>
+<tr><td class="row-num">2</td><td>05.05.2025</td><td>HURTOWNIA BUDOWLANA KRAKÓW</td><td style="color:#A32D2D;font-weight:500">−4 320,00</td><td><span class="badge b-teal">Матеріали</span></td><td><span class="badge b-green">Перенесено</span></td></tr>
+<tr><td class="row-num">3</td><td>10.05.2025</td><td>ZUS SKŁADKI 05/2025</td><td style="color:#A32D2D;font-weight:500">−1 418,00</td><td><span class="badge b-blue">ZUS</span></td><td><span class="badge b-green">Перенесено</span></td></tr>
+<tr><td class="row-num">4</td><td>22.05.2025</td><td>PRZELEW WYCH. HURTOWNIA ABC</td><td style="color:#A32D2D;font-weight:500">−6 800,00</td><td><span class="badge b-q">❓ Невідомо</span></td><td><span class="badge b-amber">Потребує категорії</span></td></tr>
+<tr><td class="row-num">5</td><td>25.05.2025</td><td>WYPŁATA BANKOMAT PKO</td><td style="color:#A32D2D;font-weight:500">−2 000,00</td><td><span class="badge b-gray">Знятий готівкою</span></td><td><span class="badge b-blue">Переноситься в касу</span></td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh4">
+<div style="padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);display:flex;align-items:center;justify-content:space-between">
+  <span style="font-size:12px;color:var(--color-text-secondary)">Журнал готівки — контроль щоб каса не йшла в мінус</span>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span style="font-size:11px;color:var(--color-text-tertiary)">Залишок готівки:</span>
+    <span style="font-size:14px;font-weight:500;color:#0F6E56">4 200 zł</span>
+  </div>
+</div>
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:90px"><col style="width:85px"><col style="width:120px"><col style="width:140px"><col style="width:80px"><col style="width:85px"></colgroup>
+<tr><th class="row-num">#</th><th>Дата</th><th>Тип</th><th>Категорія</th><th>Об'єкт</th><th>Сума</th><th>Залишок</th></tr>
+<tr><td class="row-num">1</td><td>01.05.2025</td><td><span class="badge b-blue">Зняли в банкоматі</span></td><td>—</td><td>—</td><td style="color:#0F6E56;font-weight:500">+2 000 zł</td><td style="font-weight:500">6 200 zł</td></tr>
+<tr><td class="row-num">2</td><td>12.05.2025</td><td><span class="badge b-red">Витрата</span></td><td>Паливо</td><td>Nowak — Aleja Róż</td><td style="color:#A32D2D;font-weight:500">−380 zł</td><td style="font-weight:500">5 820 zł</td></tr>
+<tr><td class="row-num">3</td><td>14.05.2025</td><td><span class="badge b-red">Витрата</span></td><td>Матеріали</td><td>Zając — Parkowa</td><td style="color:#A32D2D;font-weight:500">−840 zł</td><td style="font-weight:500">4 980 zł</td></tr>
+<tr><td class="row-num">4</td><td>18.05.2025</td><td><span class="badge b-red">Витрата</span></td><td>Харчування бригади</td><td>Wiśniewski — Słon.</td><td style="color:#A32D2D;font-weight:500">−280 zł</td><td style="font-weight:500">4 700 zł</td></tr>
+<tr><td class="row-num">5</td><td>25.05.2025</td><td><span class="badge b-teal">Повернення</span></td><td>Повернення матеріалів</td><td>Kowalski — Wiślana</td><td style="color:#0F6E56;font-weight:500">+120 zł</td><td style="font-weight:500">4 820 zł</td></tr>
+<tr><td class="row-num">6</td><td>29.05.2025</td><td><span class="badge b-red">Витрата</span></td><td>Паливо</td><td>Nowak — Aleja Róż</td><td style="color:#A32D2D;font-weight:500">−620 zł</td><td style="font-weight:500">4 200 zł</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh5">
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:130px"><col style="width:80px"><col style="width:90px"><col style="width:90px"><col style="width:100px"><col style="width:80px"><col style="width:95px"><col style="width:90px"></colgroup>
+<tr><th class="row-num">#</th><th>Ім'я</th><th>Тип договору</th><th>Медогляд до</th><th>BHP до</th><th>Виданий аванс</th><th>Погашено</th><th>Залишок боргу</th><th>Статус</th></tr>
+<tr><td class="row-num">1</td><td>Marcin Kowalczyk</td><td><span class="badge b-blue">Умова злецення</span></td><td class="alert-cell">05.06.2025</td><td>12.09.2025</td><td>2 000 zł</td><td>1 000 zł</td><td style="color:#A32D2D;font-weight:500">1 000 zł</td><td><span class="badge b-green">Активний</span></td></tr>
+<tr><td class="row-num">2</td><td>Piotr Wiśniak</td><td><span class="badge b-teal">Трудовий договір</span></td><td>14.08.2025</td><td class="alert-amber-cell">10.06.2025</td><td>0 zł</td><td>—</td><td style="color:var(--color-text-tertiary)">—</td><td><span class="badge b-green">Активний</span></td></tr>
+<tr><td class="row-num">3</td><td>Andrzej Bąk</td><td><span class="badge b-blue">Умова злецення</span></td><td>22.10.2025</td><td>22.10.2025</td><td>3 500 zł</td><td>0 zł</td><td style="color:#A32D2D;font-weight:500">3 500 zł</td><td><span class="badge b-amber">Позика активна</span></td></tr>
+<tr><td class="row-num">4</td><td>Tomasz Lewicki</td><td><span class="badge b-teal">Трудовий договір</span></td><td>30.07.2025</td><td>30.07.2025</td><td>0 zł</td><td>—</td><td style="color:var(--color-text-tertiary)">—</td><td><span class="badge b-green">Активний</span></td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh6">
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:155px"><col style="width:110px"><col style="width:90px"><col style="width:90px"><col style="width:95px"><col style="width:95px"></colgroup>
+<tr><th class="row-num">#</th><th>Об'єкт</th><th>Клієнт</th><th>Сума застави</th><th>Дата внесення</th><th>Дата повернення</th><th>Статус</th></tr>
+<tr><td class="row-num">1</td><td>Kowalski — Wiślana 12</td><td>Jan Kowalski</td><td>3 800 zł</td><td>03.03.2025</td><td class="ok-cell">Повернуто 10.05.25</td><td><span class="badge b-green">Закрито</span></td></tr>
+<tr><td class="row-num">2</td><td>Nowak — Aleja Róż 5</td><td>Piotr Nowak</td><td>2 450 zł</td><td>14.04.2025</td><td>14.10.2025</td><td><span class="badge b-blue">Відкрито</span></td></tr>
+<tr><td class="row-num">3</td><td>Wiśniewski — Słoneczna</td><td>A. Wiśniewski</td><td>1 900 zł</td><td>02.05.2025</td><td>02.11.2025</td><td><span class="badge b-blue">Відкрито</span></td></tr>
+<tr><td class="row-num">4</td><td>Zając — Parkowa 3</td><td>M. Zając</td><td>3 100 zł</td><td>20.05.2025</td><td class="alert-amber-cell">20.06.2025</td><td><span class="badge b-amber">Скоро повернення</span></td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh7">
+<div class="sheet-inner">
+<table>
+<colgroup><col style="width:28px"><col style="width:100px"><col style="width:180px"><col style="width:130px"><col style="width:90px"><col style="width:90px"></colgroup>
+<tr><th class="row-num">#</th><th>Тип</th><th>Опис</th><th>Стосується</th><th>Дата</th><th>Залишилось</th></tr>
+<tr><td class="row-num">1</td><td><span class="badge b-red">Медогляд</span></td><td>Термін дії медогляду</td><td>Marcin Kowalczyk</td><td class="alert-cell">05.06.2025</td><td class="alert-cell">3 дні</td></tr>
+<tr><td class="row-num">2</td><td><span class="badge b-amber">BHP</span></td><td>Навчання охорона праці</td><td>Piotr Wiśniak</td><td class="alert-amber-cell">10.06.2025</td><td class="alert-amber-cell">8 днів</td></tr>
+<tr><td class="row-num">3</td><td><span class="badge b-amber">Застава</span></td><td>Повернення застави</td><td>Zając — Parkowa</td><td class="alert-amber-cell">20.06.2025</td><td class="alert-amber-cell">18 днів</td></tr>
+<tr><td class="row-num">4</td><td><span class="badge b-blue">Лізинг</span></td><td>Оплата лізингу авто</td><td>Ford Transit 2023</td><td>16.06.2025</td><td style="font-weight:500">14 днів</td></tr>
+<tr><td class="row-num">5</td><td><span class="badge b-gray">Страховка</span></td><td>OC/AC авто</td><td>Ford Transit 2023</td><td>09.06.2025</td><td class="alert-amber-cell">7 днів</td></tr>
+<tr><td class="row-num">6</td><td><span class="badge b-gray">Договір</span></td><td>Термін договору</td><td>Piotr Wiśniak</td><td>31.08.2025</td><td class="ok-cell">90 днів</td></tr>
+</table>
+</div>
+</div>
+
+<div class="sheet" id="sh8">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:0.5px solid var(--color-border-tertiary)">
+  <div style="padding:12px 14px;border-right:0.5px solid var(--color-border-tertiary)">
+    <div style="font-size:11px;color:var(--color-text-tertiary);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px">Категорії витрат</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span class="badge b-teal" style="width:fit-content">Матеріали</span>
+      <span class="badge b-teal" style="width:fit-content">Паливо</span>
+      <span class="badge b-blue" style="width:fit-content">ZUS</span>
+      <span class="badge b-blue" style="width:fit-content">Податки / ПДВ</span>
+      <span class="badge b-blue" style="width:fit-content">Бухгалтер</span>
+      <span class="badge b-gray" style="width:fit-content">Зарплата</span>
+      <span class="badge b-gray" style="width:fit-content">Оренда складу</span>
+      <span class="badge b-gray" style="width:fit-content">Ремонт авто</span>
+      <span class="badge b-amber" style="width:fit-content">Реклама</span>
+      <span class="badge b-amber" style="width:fit-content">Інструменти</span>
+      <span class="badge b-red" style="width:fit-content">Рекламація / збиток</span>
+    </div>
+  </div>
+  <div style="padding:12px 14px">
+    <div style="font-size:11px;color:var(--color-text-tertiary);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px">Типи транзакцій</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span class="badge b-green" style="width:fit-content">Дохід — оплата клієнта</span>
+      <span class="badge b-red" style="width:fit-content">Витрата</span>
+      <span class="badge b-teal" style="width:fit-content">Повернення — ПДВ</span>
+      <span class="badge b-teal" style="width:fit-content">Повернення — ZUS</span>
+      <span class="badge b-teal" style="width:fit-content">Повернення — матеріали</span>
+      <span class="badge b-teal" style="width:fit-content">Повернення — застава</span>
+      <span class="badge b-blue" style="width:fit-content">Позика видана</span>
+      <span class="badge b-blue" style="width:fit-content">Погашення позики</span>
+      <span class="badge b-gray" style="width:fit-content">Знятий готівкою</span>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);letter-spacing:.05em;text-transform:uppercase;margin:12px 0 8px">Об'єкти (дропдаун)</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span class="badge b-gray" style="width:fit-content">Kowalski — Wiślana 12</span>
+      <span class="badge b-gray" style="width:fit-content">Nowak — Aleja Róż 5</span>
+      <span class="badge b-gray" style="width:fit-content">Wiśniewski — Słoneczna 8</span>
+      <span class="badge b-gray" style="width:fit-content">Zając — Parkowa 3</span>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function sw(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active',i===n);
+  });
+  document.querySelectorAll('.sheet').forEach((s,i)=>{
+    s.classList.toggle('active',i===n);
+  });
+}
+</script>
